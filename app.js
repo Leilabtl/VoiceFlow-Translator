@@ -34,9 +34,6 @@ async function initWebcam() {
     }
 }
 
-// Start webcam on load
-initWebcam();
-
 // Initialize Speech Recognition
 if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -126,6 +123,7 @@ micBtn.addEventListener('click', () => {
     if (isListening) {
         recognition.stop();
     } else {
+        if (!stream) initWebcam(); // ask for the camera only when the user starts
         resetTexts();
         recognition.start();
     }
@@ -233,7 +231,7 @@ uploadDoc.addEventListener('change', async (e) => {
 // Download Translations Feature
 downloadBtn.addEventListener('click', () => {
     const botMessages = document.querySelectorAll('.chat-message.bot');
-    let content = "Leila TRN - Translations\n\n";
+    let content = "VoiceFlow Translator - Translations\n\n";
     let hasTranslations = false;
     
     botMessages.forEach((msg, index) => {
